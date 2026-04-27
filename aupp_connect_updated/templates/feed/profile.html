@@ -1,0 +1,41 @@
+{% extends 'base.html' %}{% load humanize_filters %}
+{% block content %}
+<section class="card profile-card">
+
+  <!-- Avatar -->
+  {% if profile_user.profile.avatar %}
+    <img src="{{ profile_user.profile.avatar.url }}" class="avatar-lg">
+  {% else %}
+    <span class="avatar-placeholder-lg">{{ profile_user.profile.display_name.0|upper }}</span>
+  {% endif %}
+
+  <!-- Name & Major -->
+  <h1 style="margin-top: 16px;">{{ profile_user.profile.display_name }}</h1>
+  {% if profile_user.profile.major %}
+    <p class="meta" style="margin-top: 4px;">{{ profile_user.profile.major }}</p>
+  {% endif %}
+
+  <!-- Bio -->
+  <p style="margin-top: 12px; margin-bottom: 8px;">
+    {{ profile_user.profile.bio|default:"No bio yet." }}
+  </p>
+
+   <!-- Email -->
+  <p class="meta" style="margin-top: 4px;">{{ profile_user.email }}</p>
+
+  <!-- Edit Button (no email shown) -->
+  {% if profile_user == user %}
+    <a href="{% url 'edit_profile' %}" class="btn-primary" style="margin-top: 12px; display: inline-block;">
+      Edit profile
+    </a>
+  {% endif %}
+
+</section>
+
+<h2 class="section-title">Posts ({{ posts.count }})</h2>
+{% for post in posts %}
+  {% include '_post_card.html' %}
+{% empty %}
+  <p class="empty">No posts yet.</p>
+{% endfor %}
+{% endblock %}

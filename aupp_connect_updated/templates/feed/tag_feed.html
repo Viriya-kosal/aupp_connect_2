@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% load humanize_filters %}
+{% block content %}
+<h1 class="section-title">#{{ tag.name }}</h1>
+<p class="meta">{{ posts.count }} post{{ posts.count|pluralize }}</p>
+{% for post in posts %}{% include '_post_card.html' %}{% empty %}
+<p class="empty">No posts with this tag.</p>{% endfor %}
+{% endblock %}

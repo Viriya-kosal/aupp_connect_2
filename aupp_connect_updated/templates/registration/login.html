@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <img src="{% static 'img/logo.png' %}" alt="AUPP Connect Logo" style="width:80px; height:80px; object-fit:contain;">
+    </div>
+    <h1>AUPP Connect</h1>
+    <p class="meta">Sign in to your account</p>
+    <form method="post">{% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn-primary btn-block">Sign in</button>
+    </form>
+    <p class="auth-switch">No account? <a href="{% url 'signup' %}">Sign up</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% load humanize_filters %}
+{% block content %}
+<h1 class="section-title">Search results for "{{ q }}"</h1>
+{% if users %}<h2>People</h2>
+{% for p in users %}
+<a href="{% url 'profile' p.user.username %}" class="user-row">
+  {% if p.avatar %}<img src="{{ p.avatar.url }}" class="avatar">
+  {% else %}<span class="avatar-placeholder">{{ p.display_name.0|upper }}</span>{% endif %}
+  <div><strong>{{ p.display_name }}</strong>{% if p.major %}<div class="meta">{{ p.major }}</div>{% endif %}</div>
+</a>
+{% endfor %}{% endif %}
+{% if posts %}<h2>Posts</h2>
+{% for post in posts %}{% include '_post_card.html' %}{% endfor %}{% endif %}
+{% if not users and not posts %}<p class="empty">No results found.</p>{% endif %}
+{% endblock %}

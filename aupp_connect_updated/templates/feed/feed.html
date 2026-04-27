@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load humanize_filters %}
+{% load static %}
+{% block content %}
+<div class="layout">
+  <div class="main-col">
+    <section class="card">
+      <h2>Create a post</h2>
+      <form method="post" action="{% url 'create_post' %}" enctype="multipart/form-data">{% csrf_token %}
+        {{ form.content }}
+        <div class="form-row" style="display: flex; align-items: center; gap: 12px;">
+          <label class="file-label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+              <img src="{% static 'img/image.gif' %}" width="20" height="20">
+              <span style="font-size: 11px; color: var(--muted); margin-top: 2px;">Image</span>
+            </div>
+            {{ form.image }}
+          </label>
+          <button type="submit" class="btn-primary">Post</button>
+        </div>
+      </form>
+    </section>
+    {% for post in posts %}
+      {% include '_post_card.html' %}
+    {% empty %}
+      <p class="empty">No posts yet. Be the first to share!</p>
+    {% endfor %}
+  </div>
+  <aside class="sidebar">
+    <section class="card">
+      <h3>🔥 Trending hashtags</h3>
+      {% for t in trending %}
+        <a href="{% url 'tag_feed' t.name %}" class="tag-pill">#{{ t.name }}</a>
+      {% empty %}
+        <p class="meta">No hashtags yet.</p>
+      {% endfor %}
+    </section>
+  </aside>
+</div>
+{% endblock %}

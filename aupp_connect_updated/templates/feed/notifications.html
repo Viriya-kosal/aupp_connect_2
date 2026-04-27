@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% load humanize_filters %}
+{% block content %}
+<h1 class="section-title">Notifications</h1>
+{% for n in notes %}
+<a href="{% url 'feed' %}" class="notification {% if not n.is_read %}unread{% endif %}">
+  {% if n.actor.profile.avatar %}<img src="{{ n.actor.profile.avatar.url }}" class="avatar">
+  {% else %}<span class="avatar-placeholder">{{ n.actor.profile.display_name.0|upper }}</span>{% endif %}
+  <div>
+    <strong>{{ n.actor.profile.display_name }}</strong>
+    {% if n.kind == 'like' %}liked your post {% else %}commented on your post 💬{% endif %}
+    <div class="meta">{{ n.created_at|time_ago }}</div>
+  </div>
+</a>
+{% empty %}<p class="empty">No notifications yet.</p>{% endfor %}
+{% endblock %}
